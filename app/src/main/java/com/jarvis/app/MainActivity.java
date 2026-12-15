@@ -31,7 +31,7 @@ public class MainActivity extends AppCompatActivity {
   if(q==99&&c==-1&&d!=null){ ArrayList<String> l=d.getStringArrayListExtra("android.speech.extra.RESULTS"); if(l!=null&&!l.isEmpty()){ inp.setText(l.get(0)); send(null); } }
   if(q==98&&c==-1&&d!=null&&d.getExtras()!=null){ Bitmap bm=(Bitmap)d.getExtras().get("data"); if(bm!=null){ ByteArrayOutputStream o=new ByteArrayOutputStream(); bm.compress(Bitmap.CompressFormat.JPEG,80,o); send(Base64.encodeToString(o.toByteArray(),2)); } }
  }
- void send(String b64){ String t=inp.getText().toString().trim(); if(t.isEmpty()&&b64==null)return; if(t.isEmpty())t="What do you see?"; inp.setText(""); append("You: "+t); new Thread(()->{ String r=JarvisBrain.askImg(this,t,b64); runOnUiThread(()->{ append("Jarvis: "+r); tts.speak(r,0,null,"m"); }); }).start(); }
+ void send(String b64){ String raw=inp.getText().toString().trim(); if(raw.isEmpty()&&b64==null)return; String t=raw.isEmpty()?"What do you see?":raw; inp.setText(""); append("You: "+t); new Thread(()->{ String r=JarvisBrain.askImg(this,t,b64); runOnUiThread(()->{ append("Jarvis: "+r); tts.speak(r,0,null,"m"); }); }).start(); }
  void append(String s){ log.append(s+"\n"); }
  void askKey(){ EditText e=new EditText(this); new AlertDialog.Builder(this).setTitle("Gemini API Key").setView(e).setPositiveButton("Save",(d,w)->getSharedPreferences("jarvis",0).edit().putString("key",e.getText().toString().trim()).apply()).show(); }
  protected void onDestroy(){ unregisterReceiver(rx); if(tts!=null)tts.shutdown(); super.onDestroy(); }
