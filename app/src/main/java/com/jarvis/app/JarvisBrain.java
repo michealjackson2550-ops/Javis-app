@@ -15,7 +15,7 @@ public class JarvisBrain {
    HttpURLConnection u = (HttpURLConnection) new URL("https://api.openai.com/v1/chat/completions").openConnection();
    u.setRequestMethod("POST"); u.setRequestProperty("Content-Type","application/json"); u.setRequestProperty("Authorization","Bearer "+k); u.setDoOutput(true);
    try (OutputStream o = u.getOutputStream()) { o.write(body.toString().getBytes("UTF-8")); }
-   String res = new Scanner(u.getInputStream(),"UTF-8").useDelimiter("\\A").next();
+   InputStream is = u.getResponseCode()<400?u.getInputStream():u.getErrorStream(); String res = new Scanner(is,"UTF-8").useDelimiter("\\A").next(); if(u.getResponseCode()>=400) return "OpenAI "+u.getResponseCode()+": "+new JSONObject(res).getJSONObject("error").getString("message");
    String r = new JSONObject(res).getJSONArray("choices").getJSONObject(0).getJSONObject("message").getString("content").trim();
    if (r.toUpperCase().startsWith("CMD")) { String a = PhoneControl.handle(c, r.replaceFirst("(?i)^cmd[:_\\s]+","")); if (a != null) return a; }
    H.add(new JSONObject().put("role","user").put("content",txt)); H.add(new JSONObject().put("role","assistant").put("content",r));
