@@ -1,0 +1,29 @@
+package com.jarvis.app;
+import android.app.*;import android.content.*;import android.graphics.*;import android.os.*;
+import android.speech.tts.*;import android.widget.*;import androidx.appcompat.app.AppCompatActivity;import java.util.*;
+public class MainActivity extends AppCompatActivity {
+ TextView log; EditText inp; TextToSpeech tts; boolean bgOn=false;
+ BroadcastReceiver rx=new BroadcastReceiver(){ public void onReceive(Context c,Intent i){ append(i.getStringExtra("m")); } };
+ protected void onCreate(Bundle b) {
+  super.onCreate(b);
+  requestPermissions(new String[]{"android.permission.RECORD_AUDIO","android.permission.READ_CONTACTS","android.permission.CALL_PHONE","android.permission.CAMERA","android.permission.POST_NOTIFICATIONS"}, 1);
+  tts = new TextToSpeech(this, s -> { if (s == 0) tts.setLanguage(Locale.UK); });
+  LinearLayout root=new LinearLayout(this); root.setOrientation(1); root.setBackgroundColor(0xFF050B14); root.setPadding(32,64,32,32);
+  TextView hdr=new TextView(this); hdr.setText("J.A.R.V.I.S. // ONLINE"); hdr.setTextColor(0xFF00E5FF); hdr.setTextSize(20); hdr.setTypeface(null,1);
+  log=new TextView(this); log.setTextColor(0xFFE0F7FA); log.setTextSize(15); log.setText("Systems ready, Sir.\n");
+  ScrollView sv=new ScrollView(this); sv.addView(log);
+  root.addView(hdr); root.addView(sv, new LinearLayout.LayoutParams(-1,0,1f));
+  LinearLayout row=new LinearLayout(this); inp=new EditText(this); inp.setHint("Ask Jarvis..."); inp.setHintTextColor(0xFF546E7A); inp.setTextColor(-1);
+  Button sb=new Button(this); sb.setText("SEND"); sb.setOnClickListener(v->send());
+  Button bg=new Button(this); bg.setText("BG: OFF");
+  bg.setOnClickListener(v->{ bgOn=!bgOn; bg.setText(bgOn?"BG: ON":"BG: OFF"); Intent i=new Intent(this,JarvisService.class); if(bgOn)startForegroundService(i); else stopService(i); });
+  Button kb=new Button(this); kb.setText("KEY"); kb.setOnClickListener(v->askKey());
+  row.addView(inp,new LinearLayout.LayoutParams(0,-2,1f)); row.addView(sb); row.addView(bg); row.addView(kb);
+  root.addView(row); setContentView(root);
+  if (Build.VERSION.SDK_INT>=33) registerReceiver(rx,new IntentFilter("J_LOG"),4); else registerReceiver(rx,new IntentFilter("J_LOG"));
+ }
+ void send(){ String t=inp.getText().toString().trim(); if(t.isEmpty())return; inp.setText(""); append("You: "+t); new Thread(()->{ String r=JarvisBrain.ask(this,t); runOnUiThread(()->{ append("Jarvis: "+r); tts.speak(r,0,null,"m"); }); }).start(); }
+ void append(String s){ log.append(s+"\n"); }
+ void askKey(){ EditText e=new EditText(this); new AlertDialog.Builder(this).setTitle("Gemini API Key").setView(e).setPositiveButton("Save",(d,w)->getSharedPreferences("jarvis",0).edit().putString("key",e.getText().toString().trim()).apply()).show(); }
+ protected void onDestroy(){ unregisterReceiver(rx); if(tts!=null)tts.shutdown(); super.onDestroy(); }
+}
