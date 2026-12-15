@@ -32,17 +32,3 @@ public class MainActivity extends AppCompatActivity {
  }
  protected void onDestroy(){ if(tts!=null)tts.shutdown(); super.onDestroy(); }
 }
- protected void onActivityResult(int q,int c,Intent d){
-  super.onActivityResult(q,c,d);
-  if(q==99&&c==-1&&d!=null){ ArrayList<String> l=d.getStringArrayListExtra("android.speech.extra.RESULTS"); if(l!=null&&!l.isEmpty()){ String t=l.get(0); wv.evaluateJavascript("onMic("+org.json.JSONObject.quote(t)+")",null); } }
-  if(q==98&&c==-1&&d!=null&&d.getExtras()!=null){ Bitmap bm=(Bitmap)d.getExtras().get("data"); if(bm!=null){ ByteArrayOutputStream o=new ByteArrayOutputStream(); bm.compress(Bitmap.CompressFormat.JPEG,80,o); String b=Base64.encodeToString(o.toByteArray(),2); new Thread(()->{ String r=JarvisBrain.askImg(this,"What do you see?",b); runOnUiThread(()->{ tts.speak(r,0,null,"m"); wv.evaluateJavascript("onReply("+org.json.JSONObject.quote(r)+")",null); }); }).start(); } }
- }
- protected void onDestroy(){ if(tts!=null)tts.shutdown(); super.onDcat << 'EOF' >> index.html
-<main><section class="panel"><div class="hd">◈ SYSTEM DIAGNOSTICS</div>
-<div class="st"><div class="sn">BATTERY POWER</div><div class="sv" id="cpu">--%</div><div class="bar"><div class="bf" id="cpuBar" style="width:70%"></div></div></div>
-<div class="st"><div class="sn">MEMORY STATUS</div><div class="sv" id="ram">62%</div><div class="bar"><div class="bf" id="ramBar" style="width:62%"></div></div></div>
-<div class="st"><div class="sn">NETWORK CONNECTION</div><div class="sv g" id="network">CONNECTED</div></div>
-<div class="st"><div class="sn">AI CORE TEMPERATURE</div><div class="sv">OPTIMAL</div></div>
-<div class="hd" style="margin-top:12px">◈ ENVIRONMENT</div>
-<div class="si"><span>TIME</span><span id="t2">--:--</span></div><div class="si"><span>DATE</span><span id="dt">--</span></div><div class="si"><span>PLATFORM</span><span>ANDROID 2.0</span></div><div class="si"><span>SECURITY</span><span class="g">ACTIVE</span></div></section>
-<section class="ctr"><div class="cw" id="core"><div class="cr r1"></div><div class="cr r2"></div><div class="cr r3"></div><div class="cr r4"></div><div class="cc"></div><div class="wc" id="waves"></div></div>
