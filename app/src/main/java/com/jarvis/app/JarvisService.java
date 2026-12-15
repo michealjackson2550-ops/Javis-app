@@ -42,7 +42,7 @@ public class JarvisService extends Service {
   if (m >= 0) {
    String q = tx.substring(m + 6).trim();
    if (q.length() > 2) runCmd(q);
-   else { awake = true; say("Sir."); }
+   else { awake = true; String[] rs={"Yes sir, what's going on?","Hey sir, what are you up to?","Right here sir, how's your day going?","Yes sir, what's on your mind?","What's good sir, what do you want to do?","Listening sir, talk to me."}; say(rs[new Random().nextInt(rs.length)]); }
   } else listen();
  }
  void runCmd(String q) {
