@@ -16,6 +16,7 @@ public class MainActivity extends AppCompatActivity {
    @JavascriptInterface public void mic(){ runOnUiThread(()->startMic()); }
    @JavascriptInterface public void togBg(){ runOnUiThread(()->{ bg=!bg; Intent i=new Intent(MainActivity.this,JarvisService.class); if(bg)startForegroundService(i); else stopService(i); wv.evaluateJavascript("setBg("+bg+")",null); }); }
    @JavascriptInterface public void el(){ runOnUiThread(()->{ EditText e=new EditText(MainActivity.this); new AlertDialog.Builder(MainActivity.this).setTitle("ElevenLabs Key").setView(e).setPositiveButton("Save",(d,w)->getSharedPreferences("jarvis",0).edit().putString("el",e.getText().toString().trim()).apply()).show(); }); }
+   @JavascriptInterface public void el(){ runOnUiThread(()->{ EditText e=new EditText(MainActivity.this); new AlertDialog.Builder(MainActivity.this).setTitle("ElevenLabs Key").setView(e).setPositiveButton("Save",(d,w)->getSharedPreferences("jarvis",0).edit().putString("el",e.getText().toString().trim()).apply()).show(); }); }
    @JavascriptInterface public void key(){ runOnUiThread(()->{ EditText e=new EditText(MainActivity.this); new AlertDialog.Builder(MainActivity.this).setTitle("OpenRouter API Key").setView(e).setPositiveButton("Save",(d,w)->getSharedPreferences("jarvis",0).edit().putString("oai",e.getText().toString().trim()).apply()).show(); }); }
   }, "J");
   wv.loadUrl("file:///android_asset/index.html"); setContentView(wv);
