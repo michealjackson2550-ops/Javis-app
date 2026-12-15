@@ -11,8 +11,8 @@ public class JarvisBrain {
    JSONArray ms = new JSONArray().put(new JSONObject().put("role","system").put("content",sys));
    for (JSONObject m : H) ms.put(m);
    ms.put(new JSONObject().put("role","user").put("content",txt));
-   JSONObject body = new JSONObject().put("model","gpt-4o-mini").put("messages",ms);
-   HttpURLConnection u = (HttpURLConnection) new URL("https://api.openai.com/v1/chat/completions").openConnection();
+   JSONObject body = new JSONObject().put("model","openrouter/free").put("messages",ms);
+   HttpURLConnection u = (HttpURLConnection) new URL("https://openrouter.ai/api/v1/chat/completions").openConnection();
    u.setRequestMethod("POST"); u.setRequestProperty("Content-Type","application/json"); u.setRequestProperty("Authorization","Bearer "+k); u.setDoOutput(true);
    try (OutputStream o = u.getOutputStream()) { o.write(body.toString().getBytes("UTF-8")); }
    InputStream is = u.getResponseCode()<400?u.getInputStream():u.getErrorStream(); String res = new Scanner(is,"UTF-8").useDelimiter("\\A").next(); if(u.getResponseCode()>=400) return "OpenAI "+u.getResponseCode()+": "+new JSONObject(res).getJSONObject("error").getString("message");
