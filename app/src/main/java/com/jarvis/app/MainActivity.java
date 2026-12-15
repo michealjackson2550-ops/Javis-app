@@ -17,12 +17,14 @@ public class MainActivity extends AppCompatActivity {
   Button sb=new Button(this); sb.setText("SEND"); sb.setOnClickListener(v->send());
   Button bg=new Button(this); bg.setText("BG: OFF");
   bg.setOnClickListener(v->{ bgOn=!bgOn; bg.setText(bgOn?"BG: ON":"BG: OFF"); Intent i=new Intent(this,JarvisService.class); if(bgOn)startForegroundService(i); else stopService(i); });
+  Button mb=new Button(this); mb.setText("MIC"); mb.setOnClickListener(v->startActivityForResult(new Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form"),99));
   Button kb=new Button(this); kb.setText("KEY"); kb.setOnClickListener(v->askKey());
-  row.addView(inp,new LinearLayout.LayoutParams(0,-2,1f)); row.addView(sb); row.addView(bg); row.addView(kb);
+  row.addView(inp,new LinearLayout.LayoutParams(0,-2,1f)); row.addView(sb); row.addView(bg); row.addView(mb); row.addView(kb);
   root.addView(row); setContentView(root);
   if (Build.VERSION.SDK_INT>=33) registerReceiver(rx,new IntentFilter("J_LOG"),4); else registerReceiver(rx,new IntentFilter("J_LOG"));
  }
  void send(){ String t=inp.getText().toString().trim(); if(t.isEmpty())return; inp.setText(""); append("You: "+t); new Thread(()->{ String r=JarvisBrain.ask(this,t); runOnUiThread(()->{ append("Jarvis: "+r); tts.speak(r,0,null,"m"); }); }).start(); }
+ protected void onActivityResult(int q,int c,Intent d){super.onActivityResult(q,c,d);if(q==99&&c==-1&&d!=null){ArrayList<String> l=d.getStringArrayListExtra("android.speech.extra.RESULTS");if(l!=null&&!l.isEmpty()){inp.setText(l.get(0));send();}}}
  void append(String s){ log.append(s+"\n"); }
  void askKey(){ EditText e=new EditText(this); new AlertDialog.Builder(this).setTitle("Gemini API Key").setView(e).setPositiveButton("Save",(d,w)->getSharedPreferences("jarvis",0).edit().putString("key",e.getText().toString().trim()).apply()).show(); }
  protected void onDestroy(){ unregisterReceiver(rx); if(tts!=null)tts.shutdown(); super.onDestroy(); }

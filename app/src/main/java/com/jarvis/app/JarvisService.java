@@ -20,16 +20,19 @@ public class JarvisService extends Service {
     sr = SpeechRecognizer.createSpeechRecognizer(this);
     sr.setRecognitionListener(new RecognitionListener() {
      public void onReadyForSpeech(Bundle b){} public void onBeginningOfSpeech(){} public void onRmsChanged(float r){} public void onBufferReceived(byte[] b){} public void onEndOfSpeech(){} public void onPartialResults(Bundle b){} public void onEvent(int t,Bundle b){}
-     public void onError(int e) { h.postDelayed(() -> listen(), 400); }
+     public void onError(int e) {
+      if(e==9||e==3||e==5){sendBroadcast(new Intent("J_LOG").putExtra("m","BG Mic err "+e));run=false;return;}
+      h.postDelayed(() -> listen(), 1200);
+     }
      public void onResults(Bundle b) {
       ArrayList<String> l = b.getStringArrayList(SpeechRecognizer.RESULTS_RECOGNITION);
-      if (l != null && !l.isEmpty()) handle(l.get(0));
-      else h.postDelayed(() -> listen(), 300);
+      if (l != null && !l.isEmpty()) handle(l.get(0)); else h.postDelayed(() -> listen(), 600);
      }
     });
-    Intent i = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);
-    sr.startListening(i);
-   } catch (Exception e) { h.postDelayed(() -> listen(), 800); }
+    android.media.AudioManager am = (android.media.AudioManager) getSystemService(AUDIO_SERVICE);
+    am.adjustStreamVolume(5, -100, 0); h.postDelayed(() -> am.adjustStreamVolume(5, 100, 0), 400);
+    sr.startListening(new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM));
+   } catch (Exception e) { h.postDelayed(() -> listen(), 1200); }
   });
  }
  void handle(String tx) {
