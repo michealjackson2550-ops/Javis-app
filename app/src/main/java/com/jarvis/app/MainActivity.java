@@ -1,34 +1,22 @@
 package com.jarvis.app;
-import android.app.*;import android.content.*;import android.graphics.*;import android.os.*;
-import android.provider.MediaStore;import android.speech.tts.*;import android.util.Base64;
-import android.webkit.*;import android.widget.*;import androidx.appcompat.app.AppCompatActivity;
-import java.io.*;import java.util.*;
+import android.app.*;import android.content.*;import android.os.*;import android.speech.tts.*;
+import android.webkit.*;import android.widget.*;import androidx.appcompat.app.AppCompatActivity;import java.util.*;
 public class MainActivity extends AppCompatActivity {
  WebView wv; TextToSpeech tts;
  protected void onCreate(Bundle b) {
   super.onCreate(b);
-  requestPermissions(new String[]{"android.permission.RECORD_AUDIO","android.permission.READ_CONTACTS","android.permission.CALL_PHONE","android.permission.CAMERA","android.permission.POST_NOTIFICATIONS"}, 1);
+  requestPermissions(new String[]{"android.permission.RECORD_AUDIO","android.permission.READ_CONTACTS","android.permission.CALL_PHONE","android.permission.CAMERA"}, 1);
   tts = new TextToSpeech(this, s -> { if (s == 0) tts.setLanguage(Locale.UK); });
-  wv = new WebView(this);
-  wv.getSettings().setJavaScriptEnabled(true);
-  wv.getSettings().setDomStorageEnabled(true);
-  wv.addJavascriptInterface(new JBridge(), "JBridge");
-  wv.loadUrl("file:///android_asset/index.html");
-  setContentView(wv);
- }
- class JBridge {
-  @JavascriptInterface public void ask(String t){ new Thread(()->{ String r=JarvisBrain.ask(MainActivity.this,t); runOnUiThread(()->{ tts.speak(r,0,null,"m"); wv.evaluateJavascript("onReply("+org.json.JSONObject.quote(r)+")",null); }); }).start(); }
-  @JavascriptInterface public void say(String t){ runOnUiThread(()->tts.speak(t,0,null,"m")); }
-  @JavascriptInterface public void stop(){ runOnUiThread(()->tts.stop()); }
-  @JavascriptInterface public void mic(){ runOnUiThread(()->startActivityForResult(new Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form"),99)); }
-  @JavascriptInterface public void cam(){ runOnUiThread(()->startActivityForResult(new Intent(MediaStore.ACTION_IMAGE_CAPTURE),98)); }
-  @JavascriptInterface public void key(){ runOnUiThread(()->{ EditText e=new EditText(MainActivity.this); new AlertDialog.Builder(MainActivity.this).setTitle("Gemini API Key").setView(e).setPositiveButton("Save",(d,w)->getSharedPreferences("jarvis",0).edit().putString("key",e.getText().toString().trim()).apply()).show(); }); }
-  @JavascriptInterface public int bat(){ return ((BatteryManager)getSystemService(BATTERY_SERVICE)).getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY); }
+  wv = new WebView(this); wv.getSettings().setJavaScriptEnabled(true);
+  wv.addJavascriptInterface(new Object() {
+   @JavascriptInterface public void mic(){ runOnUiThread(()->startActivityForResult(new Intent("android.speech.action.RECOGNIZE_SPEECH").putExtra("android.speech.extra.LANGUAGE_MODEL","free_form"),99)); }
+   @JavascriptInterface public void key(){ runOnUiThread(()->{ EditText e=new EditText(MainActivity.this); new AlertDialog.Builder(MainActivity.this).setTitle("OpenAI API Key").setView(e).setPositiveButton("Save",(d,w)->getSharedPreferences("jarvis",0).edit().putString("oai",e.getText().toString().trim()).apply()).show(); }); }
+  }, "J");
+  wv.loadUrl("file:///android_asset/index.html"); setContentView(wv);
  }
  protected void onActivityResult(int q,int c,Intent d){
   super.onActivityResult(q,c,d);
-  if(q==99&&c==-1&&d!=null){ ArrayList<String> l=d.getStringArrayListExtra("android.speech.extra.RESULTS"); if(l!=null&&!l.isEmpty()){ String t=l.get(0); wv.evaluateJavascript("onMic("+org.json.JSONObject.quote(t)+")",null); } }
-  if(q==98&&c==-1&&d!=null&&d.getExtras()!=null){ Bitmap bm=(Bitmap)d.getExtras().get("data"); if(bm!=null){ ByteArrayOutputStream o=new ByteArrayOutputStream(); bm.compress(Bitmap.CompressFormat.JPEG,80,o); String b=Base64.encodeToString(o.toByteArray(),2); new Thread(()->{ String r=JarvisBrain.askImg(this,"What do you see?",b); runOnUiThread(()->{ tts.speak(r,0,null,"m"); wv.evaluateJavascript("onReply("+org.json.JSONObject.quote(r)+")",null); }); }).start(); } }
+  if(q==99&&c==-1&&d!=null){ ArrayList<String> l=d.getStringArrayListExtra("android.speech.extra.RESULTS"); if(l!=null&&!l.isEmpty()){ String t=l.get(0); new Thread(()->{ String r=JarvisBrain.ask(this,t); runOnUiThread(()->{ tts.speak(r,0,null,"m"); wv.evaluateJavascript("done("+org.json.JSONObject.quote(r)+")",null); }); }).start(); } else wv.evaluateJavascript("done('')",null); }
  }
  protected void onDestroy(){ if(tts!=null)tts.shutdown(); super.onDestroy(); }
 }
