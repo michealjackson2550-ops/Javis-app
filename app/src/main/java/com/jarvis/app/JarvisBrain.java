@@ -23,4 +23,17 @@ public class JarvisBrain {
    return r;
   } catch (Exception e) { return "Error: " + e.getMessage(); }
  }
+ static void speak(Context c, android.speech.tts.TextToSpeech tts, String t) {
+  String el = c.getSharedPreferences("jarvis", 0).getString("el", "");
+  new Thread(() -> {
+   try {
+    File f = new File(c.getCacheDir(), "v.mp3");
+    HttpURLConnection u = el.isEmpty() ? (HttpURLConnection) new URL("http://127.0.0.1:8000/api/tts?text="+URLEncoder.encode(t,"UTF-8")).openConnection() : (HttpURLConnection) new URL("https://api.elevenlabs.io/v1/text-to-speech/onwK4e9ZLuTAKqWW03F9").openConnection();
+    u.setConnectTimeout(1500);
+    if (!el.isEmpty()) { u.setRequestMethod("POST"); u.setRequestProperty("xi-api-key",el); u.setRequestProperty("Content-Type","application/json"); u.setDoOutput(true); u.getOutputStream().write(new JSONObject().put("text",t).put("model_id","eleven_turbo_v2_5").toString().getBytes("UTF-8")); }
+    try (InputStream i=u.getInputStream(); FileOutputStream o=new FileOutputStream(f)) { byte[] b=new byte[4096]; int n; while((n=i.read(b))>0)o.write(b,0,n); }
+    android.media.MediaPlayer mp = new android.media.MediaPlayer(); mp.setDataSource(f.getAbsolutePath()); mp.prepare(); mp.start();
+   } catch (Exception e) { tts.speak(t, 0, null, "m"); }
+  }).start();
+ }
 }
