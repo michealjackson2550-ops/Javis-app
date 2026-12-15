@@ -12,8 +12,7 @@ public class PhoneControl {
    if (res != null) { call(c, res[1]); return "Calling " + res[0] + ", Sir."; }
    return "Couldn't find " + g + " in your contacts, Sir.";
   }
-  if (t.contains("flashlight on") || t.contains("torch on")) return torch(c, true);
-  if (t.contains("flashlight off") || t.contains("torch off")) return torch(c, false);
+  if (t.contains("flashlight") || t.contains("torch")) return torch(c, !t.contains("off"));
   if (t.contains("battery")) {
    BatteryManager bm = (BatteryManager) c.getSystemService(Context.BATTERY_SERVICE);
    return "Battery is at " + bm.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) + "%, Sir.";
