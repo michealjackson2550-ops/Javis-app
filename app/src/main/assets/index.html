@@ -1,0 +1,62 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>J.A.R.V.I.S. 2.0</title><style>
+*{box-sizing:border-box;margin:0;padding:0}:root{--b:#00cfff;--c:#8af5ff;--l:rgba(0,207,255,.5)}
+body{background:#020813;color:var(--c);font-family:Arial,sans-serif;overflow:hidden;width:100%;height:100dvh}
+#app{width:100%;height:100dvh;position:relative;overflow:hidden;background:radial-gradient(ellipse at center,#07334b 0%,#031522 40%,#01050c 100%)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(0,195,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(0,195,255,.06) 1px,transparent 1px);background-size:30px 30px;pointer-events:none}
+.scan{position:absolute;inset:0;background:repeating-linear-gradient(transparent 0,transparent 3px,rgba(0,190,255,.025) 4px);pointer-events:none}
+header{height:8%;min-height:38px;border-bottom:1px solid var(--l);display:flex;align-items:center;justify-content:space-between;padding:0 3%;background:rgba(0,10,20,.8);position:relative;z-index:5}
+.brand{font-size:clamp(14px,2.2vw,24px);letter-spacing:5px;font-weight:bold;text-shadow:0 0 15px var(--b)}.brand span{color:#fff}
+.hi{text-align:right;font-size:clamp(8px,1vw,12px);line-height:1.5}.on,.g{color:#44ffab}
+main{height:82%;display:grid;grid-template-columns:23% 54% 23%;padding:1%;gap:1%;position:relative;z-index:2}
+.panel{border:1px solid var(--l);background:rgba(0,25,43,.55);padding:3%;position:relative;overflow:hidden;clip-path:polygon(0 12px,12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%);box-shadow:inset 0 0 20px rgba(0,180,255,.08)}
+.hd{font-size:clamp(8px,1vw,12px);letter-spacing:2px;padding-bottom:7px;border-bottom:1px solid var(--l);margin-bottom:9px}
+.st{margin:9px 0}.sn{font-size:clamp(7px,.85vw,10px);color:#79b8ce;margin-bottom:3px}.sv{font-size:clamp(12px,1.5vw,18px);text-shadow:0 0 12px var(--b)}
+.bar{width:100%;height:4px;background:#15364b;margin-top:4px}.bf{height:100%;background:var(--b);box-shadow:0 0 10px var(--b)}
+.si{display:flex;justify-content:space-between;font-size:clamp(7px,.9vw,11px);margin:9px 0}
+.ctr{display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;min-width:0}
+.cw{width:min(32vw,44vh);aspect-ratio:1;position:relative;display:flex;justify-content:center;align-items:center}
+.cr{position:absolute;border-radius:50%;border:1px solid var(--b);inset:0;box-shadow:0 0 12px rgba(0,190,255,.35)}
+.r1{border-style:dashed;animation:rot 35s linear infinite}.r2{inset:8%;border-width:2px;animation:rot 18s linear infinite reverse}.r3{inset:17%;border:2px dotted #5beaff;animation:rot 12s linear infinite}.r4{inset:28%;border:1px solid #fff;box-shadow:0 0 25px var(--b),inset 0 0 25px var(--b)}
+.cc{position:absolute;width:30%;height:30%;border-radius:50%;background:radial-gradient(circle,#fff 0%,#75edff 20%,#008acb 55%,transparent 75%);box-shadow:0 0 30px #00dfff,0 0 65px #007ac0;animation:pul 2s infinite}
+.wc{position:absolute;inset:22%;display:flex;align-items:center;justify-content:center;gap:3px;pointer-events:none}
+.w{width:3px;height:8%;border-radius:10px;background:#b7faff;box-shadow:0 0 9px var(--b);transform-origin:center}
+.listening .w{animation:wv .5s ease-in-out infinite alternate}.listening .cc{animation:pul .45s infinite}
+@keyframes wv{from{transform:scaleY(.5)}to{transform:scaleY(3.8)}}@keyframes rot{to{transform:rotate(360deg)}}@keyframes pul{0%,100%{transform:scale(.8);opacity:.8}50%{transform:scale(1.2);opacity:1}}
+.ct{margin-top:8px;font-size:clamp(12px,2vw,20px);letter-spacing:6px;text-shadow:0 0 15px var(--b)}.cs{font-size:clamp(7px,.8vw,10px);letter-spacing:2px;margin-top:4px;color:#83bfd1}
+.vl{margin-top:8px;font-size:clamp(8px,1vw,11px);letter-spacing:2px;color:#8befff}
+.ctrl{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin-top:8px;width:96%}
+button{color:var(--c);border:1px solid #008ab4;background:rgba(0,70,100,.35);padding:7px 9px;font-size:clamp(7px,.85vw,10px);letter-spacing:1px;cursor:pointer}
+.cb{display:flex;gap:5px;margin-top:8px;width:92%}.cb input{width:100%;min-width:0;padding:8px;color:#fff;background:#031522;border:1px solid var(--l);outline:none;font-size:11px}
+.logs{font-size:clamp(7px,.85vw,10px);line-height:1.8;color:#8dc8dc;overflow:hidden}.li{border-bottom:1px solid rgba(0,150,200,.15);padding:3px 0;overflow-wrap:anywhere}
+footer{height:10%;min-height:42px;border-top:1px solid var(--l);display:flex;align-items:center;justify-content:space-around;background:rgba(0,8,17,.95);position:relative;z-index:5}footer button{border:none;background:transparent}
+#toast{position:absolute;bottom:12%;left:50%;transform:translateX(-50%);font-size:10px;text-align:center;color:#fff;z-index:10;width:85%;pointer-events:none;text-shadow:0 0 10px var(--b)}
+@media(orientation:portrait){#app{width:100dvh;height:100vw;position:absolute;top:0;left:100vw;transform:rotate(90deg);transform-origin:top left}}
+</style></head><body><div id="app"><div class="grid"></div><div class="scan"></div>
+<header><div class="brand">J.A.R.V.I.S. 2.0<span> / AI</span></div><div class="hi"><span class="on">● ALL SYSTEMS ONLINE</span><br><span id="clk">00:00:00</span></div></header>
+<div class="ct">J.A.R.V.I.S. 2.0</div><div class="cs">JUST A RATHER VERY INTELLIGENT SYSTEM</div><div class="vl" id="vl">SYSTEM STANDBY</div>
+<div class="ctrl"><button onclick="mic()">◉ ACTIVATE VOICE</button><button onclick="stp()">■ STOP</button><button onclick="spk()">◖ SPEAK</button><button onclick="cam()">📷 CAMERA</button><button onclick="diag()">DIAGNOSTICS</button></div>
+<div class="cb"><input id="cmd" placeholder="ENTER YOUR COMMAND..."><button onclick="go()">SEND</button></div></section>
+<section class="panel"><div class="hd">◈ INTELLIGENCE CENTER</div>
+<div class="si"><span>AI CORE</span><span class="g">ACTIVE</span></div><div class="si"><span>VOICE MODULE</span><span id="vs">STANDBY</span></div><div class="si"><span>SECURITY</span><span class="g">ACTIVE</span></div><div class="si"><span>RECOGNITION</span><span id="rec">READY</span></div>
+<div class="hd" style="margin-top:12px">◈ ACTIVITY LOG</div><div class="logs" id="logs"><div class="li">[BOOT] J.A.R.V.I.S. 2.0 online</div></div>
+<div class="hd" style="margin-top:10px">◈ QUICK ACCESS</div>
+<div class="ctrl" style="justify-content:flex-start;width:100%"><button onclick="ask('battery')">SCAN</button><button onclick="ask('wifi')">SECURITY</button><button onclick="cam()">ANALYZE</button><button onclick="JBridge.key()">API KEY</button><button onclick="location.reload()">RESTART HUD</button></div></section></main>
+<div id="toast">AWAITING YOUR COMMAND, SIR.</div>
+<footer><button onclick="show('HOME INTERFACE ACTIVE')">⌂ HOME</button><button onclick="diag()">◈ DIAGNOSTICS</button><button onclick="mic()">◉ MICROPHONE</button><button onclick="cam()">📷 CAMERA</button><button onclick="ask('bluetooth')">◈ SECURITY</button><button onclick="ask('volume up')">◈ SYSTEMS</button></footer></div>
+<script>
+const $=id=>document.getElementById(id);
+setInterval(()=>{const n=new Date();$("clk").textContent=n.toLocaleTimeString();$("t2").textContent=n.toLocaleTimeString();$("dt").textContent=n.toLocaleDateString();try{const b=JBridge.bat();$("cpu").textContent=b+"%";$("cpuBar").style.width=b+"%";}catch(e){}},1500);
+for(let i=0;i<35;i++){const b=document.createElement("div");b.className="w";b.style.animationDelay=(i*.025)+"s";$("waves").appendChild(b);}
+function addLog(m){const d=document.createElement("div");d.className="li";d.textContent="[JARVIS] "+m;$("logs").prepend(d);while($("logs").children.length>7)$("logs").lastElementChild.remove();}
+function show(m){$("toast").textContent=m;addLog(m);}
+function onReply(r){$("core").classList.remove("listening");$("vl").textContent="SYSTEM STANDBY";$("vs").textContent="STANDBY";$("rec").textContent="READY";show(r);}
+function onMic(t){$("cmd").value=t;go();}
+function ask(t){$("core").classList.add("listening");$("vl").textContent="PROCESSING...";show("You: "+t);JBridge.ask(t);}
+function go(){const i=$("cmd"),t=i.value.trim();if(!t)return;i.value="";ask(t);}
+function mic(){$("core").classList.add("listening");$("vl").textContent="LISTENING...";$("vs").textContent="ACTIVE";$("rec").textContent="LISTENING";JBridge.mic();}
+function cam(){$("core").classList.add("listening");$("vl").textContent="CAMERA...";JBridge.cam();}
+function spk(){const t=$("toast").textContent||"Good day, Sir. How may I assist you?";JBridge.say(t);}
+function stp(){JBridge.stop();$("core").classList.remove("listening");$("vl").textContent="SYSTEM STANDBY";$("vs").textContent="STANDBY";}
+function diag(){let b=70;try{b=JBridge.bat();}catch(e){}const m="All systems operational. Battery at "+b+" percent, Sir.";show(m);JBridge.say(m);}
+$("cmd").addEventListener("keydown",e=>{if(e.key==="Enter")go();});
+</script></body></html>

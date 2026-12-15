@@ -10,7 +10,7 @@
  <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
  <uses-permission android:name="android.permission.WAKE_LOCK"/>
  <queries><intent><action android:name="android.speech.RecognitionService"/></intent></queries>
- <application android:label="J.A.R.V.I.S." android:theme="@style/Theme.AppCompat.NoActionBar">
+ <application android:label="J.A.R.V.I.S. 2.0" android:theme="@style/Theme.AppCompat.NoActionBar">
   <activity android:name=".MainActivity" android:exported="true">
    <intent-filter><action android:name="android.intent.action.MAIN"/><category android:name="android.intent.category.LAUNCHER"/></intent-filter>
   </activity>
